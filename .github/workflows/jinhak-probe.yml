@@ -1,4 +1,4 @@
-name: Jinhak cloud browser probe
+name: Jinhak public URL probe
 on:
   push:
     paths: ['probe_jinhak.py', '.github/workflows/jinhak-probe.yml']
@@ -7,19 +7,22 @@ permissions:
   contents: read
 jobs:
   probe:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright
-      - run: python -m playwright install chromium
+      - run: pip install requests beautifulsoup4
       - run: python probe_jinhak.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: jinhak-cloud-probe
+          name: jinhak-public-probe-${{ matrix.os }}
           path: jinhak-probe.json
           retention-days: 3

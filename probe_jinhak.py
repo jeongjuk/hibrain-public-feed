@@ -1,34 +1,51 @@
-"""One bounded public-page check on a GitHub-hosted browser; no login or bypass."""
+"""Check documented public Jinhak URLs once each; no credentials or bypass."""
 import json
 import time
+import re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+import xml.etree.ElementTree as ET
+import requests
+from bs4 import BeautifulSoup
 
-result = {'status':'error', 'pages':[]}
-try:
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page()
-        for url in ['https://www.jinhakpro.com/recruit/list', 'https://www.jinhakpro.com/recruit/50107']:
-            response = page.goto(url, wait_until='domcontentloaded', timeout=45000)
-            info = {'url':url, 'http':response.status, 'title':page.title()}
-            result['pages'].append(info)
-            if response.status >= 400 or any(s in page.title().lower() for s in ['just a moment','access denied']):
-                raise RuntimeError('Site denied cloud browser; no retries')
-            if url.endswith('/list'):
-                info['list_data'] = page.locator('#__NUXT_DATA__').count() > 0
-                if not info['list_data']: raise RuntimeError('Missing listing data')
-                time.sleep(15)
+urls = [
+ 'https://www.jinhakpro.com/recruit/list?recruitTypeCode=L',
+ 'https://www.jinhakpro.com/recruit/list?recruitTypeCode=T',
+ 'https://www.jinhakpro.com/sitemap.xml',
+ 'https://www.jinhakpro.com/recruit/51627',
+]
+results=[]
+for url in urls:
+    row={'url':url}
+    try:
+        r=requests.get(url,timeout=(10,30))
+        row.update(http=r.status_code,content_type=r.headers.get('content-type',''))
+        if r.status_code==200:
+            if url.endswith('.xml'):
+                root=ET.fromstring(r.content)
+                locs=[n.text for n in root.iter() if n.tag.endswith('loc') and n.text]
+                row['recruit_urls']=sum(bool(re.fullmatch(r'https://www\.jinhakpro\.com/recruit/\d+',s)) for s in locs)
+                row['child_sitemaps']=sum('.xml' in s for s in locs)
+                row['valid']=bool(locs)
             else:
-                node=page.locator('.TRU_detail_cont > .TRU_box2').first
-                body=node.inner_text(timeout=10000)
-                info['body_chars']=len(body)
-                info['topic_words']=[w for w in ['패션','연극','영화'] if w in body]
-                if not info['topic_words']: raise RuntimeError('No verified recruitment text')
-        browser.close()
-        result['status']='ok'
-except Exception as exc:
-    result['error']=str(exc)[:350]
-Path('jinhak-probe.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-print(json.dumps(result,ensure_ascii=False,indent=2))
-raise SystemExit(0 if result['status']=='ok' else 1)
+                soup=BeautifulSoup(r.text,'html.parser')
+                row['title']=soup.title.get_text() if soup.title else ''
+                if '/list?' in url:
+                    node=soup.select_one('#__NUXT_DATA__')
+                    data=json.loads(node.get_text()) if node else []
+                    row['recruit_records']=sum(isinstance(x,dict) and 'recruitIdx' in x for x in data)
+                    row['valid']=bool(row['recruit_records'])
+                else:
+                    node=soup.select_one('.TRU_detail_cont > .TRU_box2')
+                    row['body_chars']=len(node.get_text(strip=True)) if node else 0
+                    row['valid']=row['body_chars']>30
+        else:
+            soup=BeautifulSoup(r.text,'html.parser')
+            row['title']=soup.title.get_text() if soup.title else ''
+            row['valid']=False
+    except Exception as e:
+        row.update(error=type(e).__name__,valid=False)
+    results.append(row)
+    print(json.dumps(row,ensure_ascii=False),flush=True)
+    time.sleep(5)
+Path('jinhak-probe.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+raise SystemExit(0 if all(x.get('valid') for x in results) else 1)
