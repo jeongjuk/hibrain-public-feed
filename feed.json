@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "checked_at": "2026-12-23T04:56:32.414519+00:00",
-  "published_at": 1798001792.632194,
+  "checked_at": "2026-12-23T19:00:38.762995+00:00",
+  "published_at": 1798052543.2070951,
   "pending": {
     "e774a05146fd7af1c018215d932d8a5c0f2d": {
       "id": "e774a05146fd7af1c018215d",
@@ -265,10 +265,118 @@
           "이미지"
         ]
       }
+    },
+    "8be7cbd0229191c3532663ed37626ad687fa": {
+      "id": "8be7cbd0229191c3532663ed",
+      "title": "백석대학교 2027학년도 교수 초빙 (2차)",
+      "url": "https://hibrain.net/recruitment/recruits/3610884",
+      "source": "하이브레인넷 · 전국 강사채용",
+      "category": "관련 키워드 발견",
+      "matches": {
+        "연극영화": [
+          "영상제작"
+        ]
+      }
+    },
+    "5b9195d135d499445e1500e029d495bd06ec": {
+      "id": "5b9195d135d499445e1500e0",
+      "title": "서울대학교 환경대학원 강사 모집 (2차)",
+      "url": "https://hibrain.net/recruitment/recruits/3610796",
+      "source": "하이브레인넷 · 전국 강사채용",
+      "category": "관련 키워드 발견",
+      "matches": {
+        "패션": [
+          "이미지"
+        ]
+      }
+    },
+    "53a75ed7589a86b84fe074b2b75ca16ec796": {
+      "id": "53a75ed7589a86b84fe074b2",
+      "title": "서울한영대학교 비전임교원 모집",
+      "url": "https://hibrain.net/recruitment/recruits/3610897",
+      "source": "하이브레인넷 · 전국 강사채용",
+      "category": "관련 키워드 발견",
+      "matches": {
+        "연극영화": [
+          "연기",
+          "공연예술"
+        ]
+      }
+    },
+    "eb8d995432af1fceb317a51c30658464781e": {
+      "id": "eb8d995432af1fceb317a51c",
+      "title": "수성대학교 2027학년도 1학기 전임교원·비전임교원 초빙",
+      "url": "https://hibrain.net/recruitment/recruits/3610727",
+      "source": "하이브레인넷 · 전국 강사채용",
+      "category": "관련 키워드 발견",
+      "matches": {
+        "패션": [
+          "스타일"
+        ]
+      }
     }
   },
-  "sources": [],
+  "sources": [
+    {
+      "name": "하이브레인넷 · 전국 강사채용",
+      "count": 100,
+      "baseline": false
+    }
+  ],
   "errors": [
-    "하이브레인넷 · 전국 강사채용: HTTPError: 403 Client Error: Forbidden for url: https://hibrain.net/recruitment/categories/JOB/categories/TPROF/recruits?sortType=SORTDTM&listType=ING&limit=100"
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610810: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610856: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610602: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610605: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610615: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610709: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610497: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610636: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610682: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610676: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610575: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610624: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610611: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610618: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610470: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610645: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610718: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610630: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610670: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610524: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610639: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610616: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610680: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610717: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610623: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610648: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610668: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610678: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610693: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610610: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610689: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610581: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610580: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610515: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610502: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610522: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610498: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610517: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610514: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610540: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610552: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610556: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610516: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610496: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610511: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610523: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610513: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610432: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610507: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610505: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610499: ValueError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610520: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610504: HTTPError",
+    "하이브레인넷 · 전국 강사채용: https://hibrain.net/recruitment/recruits/3610403: HTTPError"
   ]
 }
